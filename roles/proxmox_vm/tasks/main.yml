@@ -33,10 +33,12 @@
         node: "{{ proxmox_node }}"
         vmid: "{{ vmid }}"
         cores: "{{ vm_cores }}"
-        balloon: "{{ vm_memory }}"
+        memory: "{{ vm_memory }}"
+        balloon: 0
         description: "{{ vm_description }}"
         state: present
         autostart: true
+        update: true
     
     - name: Add storage network adapter
       community.proxmox.proxmox_kvm:

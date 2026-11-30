@@ -22,7 +22,7 @@ template_disk_size: +2G
 template_ip: 10.25.4.31/24
 template_gateway: 10.25.4.1
 template_user: ansible
-template_ssh_key: /home/ansible/.ssh/proxmox_ansible.pub
+template_ssh_key: ~/.ssh/proxmox_ansible.pub
 template_timezone: America/New_York
 
 bgadmin_user: pharmaron_bgadmin
