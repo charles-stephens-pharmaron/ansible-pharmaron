@@ -1,0 +1,11 @@
+# Database values
+MDB_ROOT_PASSWORD={{ lookup('bitwarden.secrets.lookup', '23263ead-18f2-4c35-ae37-b51b010cde7b', access_token=bws_access_token) }}
+LB_DB_USER_PWD={{ lookup('bitwarden.secrets.lookup', 'f4dc6b14-0e02-4c30-aa19-b51b010d05d7', access_token=bws_access_token) }}
+LB_INSTALL_PWD={{ lookup('bitwarden.secrets.lookup', 'fc4645e3-222d-421f-9749-b51b010d2c27', access_token=bws_access_token) }}
+
+# nfs share values
+ADDRESS={{ lookup('bitwarden.secrets.lookup', 'fd998394-1a5b-4aaf-b00b-b51b010bedc2', access_token=bws_access_token) }}
+DB_DATA_DEVICE={{ lookup('bitwarden.secrets.lookup', 'a73501f9-01dc-4434-80e3-b51b010c07a5', access_token=bws_access_token) }}
+APP_CONFIG_DEVICE={{ lookup('bitwarden.secrets.lookup', '17ee4b9a-219d-40a3-a68f-b51b010c336c', access_token=bws_access_token) }}
+LB_SCRIPT_URL={{ lookup('bitwarden.secrets.lookup', '4acbbe5f-993b-4f94-9780-b51b0105556d', access_token=bws_access_token) }}
+IMAGES={{ lookup('bitwarden.secrets.lookup', '9117f112-1c65-44d8-bb45-b51b012a3449', access_token=bws_access_token) }}

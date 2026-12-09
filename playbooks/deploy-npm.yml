@@ -1,0 +1,59 @@
+---
+- name: Deploy npm VM
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars_files:
+    - ../vars/deploy-npm-vars.yml
+
+  module_defaults:
+    group/community.proxmox.proxmox:
+      api_host: "{{ proxmox_api_host }}"
+      api_user: "{{ proxmox_api_user }}"
+      api_token_id: "{{ proxmox_api_token_id }}"
+      api_token_secret: "{{ proxmox_api_token_secret }}"
+
+  roles:
+    - proxmox_vm
+
+  tasks:
+    - name: Configure VM resources
+      community.proxmox.proxmox_kvm:
+        node: "{{ proxmox_node }}"
+        vmid: "{{ vmid }}"
+        cpu: host
+        update: true
+  
+    - name: Reboot VM after resource change
+      community.proxmox.proxmox_kvm:
+        node: "{{ proxmox_node }}"
+        vmid: "{{ vmid }}"
+        state: restarted
+
+- name: Configure npm VM
+  hosts: "{{ inventory_group }}"
+  gather_facts: false
+
+  vars_files:
+    - ../vars/deploy-npm-vars.yml
+
+  roles:
+    - ubuntu_security
+    - app_deployment
+
+  tasks:
+  
+    - name: Create .env file
+      ansible.builtin.template:
+        src: "{{ env_template }}"
+        dest: /opt/npm-pharmaron/.env
+        owner: ansible
+        group: ansible
+        mode: "0600"
+      
+    - name: Start containers
+      become: true
+      community.docker.docker_compose_v2:
+        project_src: "{{ app_path }}"
+        state: present

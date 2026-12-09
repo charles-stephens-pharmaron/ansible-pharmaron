@@ -1,0 +1,5 @@
+# For NFS mounts
+ADDRESS={{ lookup('bitwarden.secrets.lookup', '4acbbe5f-993b-4f94-9780-b51b0105556d', access_token=bws_access_token) }}
+DATA={{ lookup('bitwarden.secrets.lookup', '068959be-ed54-42e5-ab70-b51b0105673c', access_token=bws_access_token) }}
+LETSENCRYPT={{ lookup('bitwarden.secrets.lookup', '84714291-7e0e-4400-ac0f-b51b010574f9', access_token=bws_access_token) }}
+IMAGES={{ lookup('bitwarden.secrets.lookup', '9117f112-1c65-44d8-bb45-b51b012a3449', access_token=bws_access_token) }}
